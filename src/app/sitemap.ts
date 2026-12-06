@@ -89,6 +89,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
+    // Gepubliceerde reisnieuwsberichten
+    const { docs: news } = await payload.find({
+      collection: 'news',
+      where: { status: { equals: 'published' } },
+      limit: 1000,
+      depth: 0,
+    })
+
+    const newsUrls: MetadataRoute.Sitemap = news.map((item) => ({
+      url: `${baseUrl}/reisnieuws/${item.slug}`,
+      lastModified: item.updatedAt,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }))
+
     // Published stories (verhalen)
     const { docs: stories } = await payload.find({
       collection: 'stories',
@@ -133,7 +148,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }))
 
-    return [...staticPages, ...postUrls, ...storyUrls, ...destinationUrls, ...photoPostUrls]
+    return [...staticPages, ...postUrls, ...newsUrls, ...storyUrls, ...destinationUrls, ...photoPostUrls]
   } catch {
     // Fallback to static-only if Payload is unavailable (e.g. during static export)
     return staticPages

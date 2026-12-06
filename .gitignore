@@ -43,3 +43,6 @@ pnpm-debug.log*
 
 # Docker
 docker-compose.override.yml
+
+# Playwright MCP debug output
+.playwright-mcp/

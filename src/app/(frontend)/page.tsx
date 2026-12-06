@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Category, Destination, Post, Story } from '@/payload-types'
@@ -9,11 +8,11 @@ import { Marquee } from '@/components/Marquee'
 import { OrganicEdge } from '@/components/OrganicEdge'
 import { HeroSlideshow } from '@/components/home/HeroSlideshow'
 import { DestinationSlider, type SliderDestination } from '@/components/home/DestinationSlider'
-import { ContinentMap } from '@/components/home/ContinentMap'
+import { Werelddelen } from '@/components/home/Werelddelen'
+import { WatJeHierVindt } from '@/components/home/WatJeHierVindt'
 import { Button } from '@/components/ui/Button'
 import { TextLink } from '@/components/ui/TextLink'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { TintedCard, type TintedCardTone } from '@/components/ui/TintedCard'
 import { PostCard, type PostCardData } from '@/components/ui/PostCard'
 import { publishedPostsWhere } from '@/lib/queries'
 import { formatDate } from '@/lib/format'
@@ -21,6 +20,7 @@ import { imageUrl } from '@/lib/media'
 import { WERELDDEEL_OPTIONS, labelFor } from '@/lib/taxonomy'
 
 export const revalidate = 300
+
 
 /* ─── Vaste inhoud ─── */
 
@@ -45,15 +45,6 @@ const DESTINATIONS: SliderDestination[] = [
   { name: 'Peru', image: '/media/cusco-12-scaled.webp', slug: 'peru', count: '12 artikelen' },                      // jul 2022
 ]
 
-const CONTINENTS = [
-  { label: 'Europa', value: 'europe' },
-  { label: 'Azië', value: 'asia' },
-  { label: 'Afrika', value: 'africa' },
-  { label: 'Noord-Amerika', value: 'north-america' },
-  { label: 'Zuid-Amerika', value: 'south-america' },
-  { label: 'Oceanië', value: 'oceania' },
-]
-
 const MARQUEE_PLACES = ['Maleisië', 'Peru', 'Thailand', 'Indonesië', 'Japan', 'Marokko', 'Singapore', 'New York']
 
 const INTRO_PROMISES = [
@@ -68,43 +59,6 @@ const COMMISSION_SERVICES = [
   'Hotel en B&B fotografie',
   'Fotografie voor reisbureaus, touroperators en bedrijven in de reisbranche',
   'Webdesign in reisbranche',
-]
-
-const HIGHLIGHTS: { title: string; text: string; tone: TintedCardTone; icon: ReactNode }[] = [
-  {
-    title: 'Lokale adresjes',
-    text: 'De fijnste eetadresjes en verborgen plekken, zelf ontdekt en gefotografeerd.',
-    tone: 'water',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Onbekende plekken',
-    text: 'De stille dorpen, uitzichten en hoeken die de toeristische route links laat liggen.',
-    tone: 'sand',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <circle cx="12" cy="12" r="10" />
-        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Reisfotografie',
-    text: 'Mijn werk als fotograaf, en de plekken zoals ik ze door de lens zag.',
-    tone: 'accent',
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <rect x="2" y="4" width="20" height="14" rx="2" />
-        <circle cx="12" cy="11" r="4" />
-        <circle cx="20" cy="6" r="1" fill="currentColor" />
-      </svg>
-    ),
-  },
 ]
 
 /* ─── Laatste verhalen ─── */
@@ -388,29 +342,7 @@ export default async function HomePage() {
       </section>
 
       {/* WERELDDELEN */}
-      <section className="bg-cream py-16 md:py-20">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,520px)_1fr] lg:items-center lg:gap-16">
-            <h2 className="t-h2 text-forest">Ontdek de werelddelen</h2>
-            <div className="relative min-h-[145px] max-w-[620px] overflow-hidden md:min-h-[165px]">
-              <div className="pointer-events-none absolute -inset-6 opacity-85" aria-hidden="true">
-                <ContinentMap />
-              </div>
-              <div className="relative z-10 flex min-h-[145px] flex-wrap items-center gap-3 md:min-h-[165px]">
-                {CONTINENTS.map((item) => (
-                  <Link
-                    key={item.value}
-                    href={`/blog?werelddeel=${item.value}`}
-                    className="pill whitespace-nowrap bg-cream-dark/75 text-forest/80 backdrop-blur-[1px] hover:bg-accent hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Werelddelen />
 
       {/* MARQUEE */}
       <div className="relative overflow-hidden bg-accent py-6">
@@ -429,18 +361,10 @@ export default async function HomePage() {
       </div>
 
       {/* WAT JE HIER VINDT */}
-      <section className="relative bg-cream pb-8 pt-24 md:pb-12 md:pt-32">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <SectionHeader title="Wat je hier vindt" align="center" className="mb-14 md:mb-16" />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">
-            {HIGHLIGHTS.map((item) => (
-              <TintedCard key={item.title} icon={item.icon} title={item.title} text={item.text} tone={item.tone} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <WatJeHierVindt />
 
       <NewsletterCTA />
+
     </main>
   )
 }

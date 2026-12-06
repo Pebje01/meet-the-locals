@@ -34,3 +34,12 @@ export function labelFor(
 ): string {
   return options.find((option) => option.value === value)?.label ?? ''
 }
+
+/** Categorieën van Reisnieuws, gedeeld door de News-collectie en de nieuwspagina's. */
+export const NEWS_CATEGORY_OPTIONS: TaxonomyOption[] = [
+  { label: 'Bestemming', value: 'bestemming' },
+  { label: 'Reistip', value: 'reistip' },
+  { label: 'Branchenieuws', value: 'branchenieuws' },
+  { label: 'Fotografie', value: 'fotografie' },
+  { label: 'Overig', value: 'overig' },
+]
