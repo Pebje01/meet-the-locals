@@ -51,11 +51,11 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-4">
             <Image
-              src="/media/logo.webp"
+              src="/media/logo-2026.webp"
               alt="Meet the Locals"
               width={200}
-              height={60}
-              className="h-24 w-auto brightness-0 invert mb-5"
+              height={96}
+              className="h-16 w-auto brightness-0 invert mb-6"
             />
             <p className="text-cream/80 text-[15px] leading-relaxed mb-6 max-w-xs">
               Persoonlijke reisverhalen, fotografie en tips van bestemmingen wereldwijd.

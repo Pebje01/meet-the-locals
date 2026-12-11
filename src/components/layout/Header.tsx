@@ -55,11 +55,11 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 group">
           <Image
-            src="/media/logo.webp"
+            src="/media/logo-2026.webp"
             alt="Meet the Locals"
-            width={320}
-            height={96}
-            className={`h-14 md:h-16 w-auto transition-all duration-500 group-hover:scale-[1.02] ${
+            width={300}
+            height={144}
+            className={`h-10 md:h-12 w-auto transition-all duration-500 group-hover:scale-[1.02] ${
               isOpen ? 'logo-light-green' : isDark ? 'brightness-0 invert' : 'logo-forest'
             }`}
             priority

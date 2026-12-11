@@ -73,7 +73,7 @@ const organizationSchema = {
   slogan: PART_OF_LINE,
   logo: {
     '@type': 'ImageObject',
-    url: `${SITE_URL}/media/logo.webp`,
+    url: `${SITE_URL}/media/logo-2026.webp`,
   },
   founder: { '@id': AUTHOR_ID },
   parentOrganization: { '@id': BRANDS.parent.id },
