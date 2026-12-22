@@ -29,14 +29,16 @@ export const revalidate = 300
  *
  * De volgorde komt uit de datums en GPS van Daley's eigen fotobibliotheek,
  * niet uit een gevoel. Het jaartal staat erbij zodat de volgorde na te lopen
- * is als er een reis bij komt.
+ * is als er een reis bij komt. Sevilla, het Ruhrgebied en Noorwegen hebben
+ * (nog) geen eigen bestemmingspagina; die kaarten gaan naar Spanje, Duitsland
+ * en de Europese verhalen, anders gaven ze een 404.
  */
 const DESTINATIONS: SliderDestination[] = [
   { name: 'New York', image: '/media/newyork-1-scaled.webp', slug: 'new-york', count: '3 artikelen' },              // aug 2026
   { name: 'Apulië, Italië', image: '/media/over-puglia-steeg.webp', slug: 'apulie' },                               // mei 2026
-  { name: 'Sevilla, Spanje', image: '/media/over-kleur-trappen.webp', slug: 'sevilla' },                            // mrt 2026
-  { name: 'Ruhrgebied, Duitsland', image: '/media/ruhrgebied-zollverein-essen.webp', slug: 'ruhrgebied' },          // dec 2025, Zeche Zollverein
-  { name: 'Noorwegen', image: '/media/over-zwembad-lezen.webp', slug: 'noorwegen' },                                // jul 2025
+  { name: 'Sevilla, Spanje', image: '/media/over-kleur-trappen.webp', slug: 'sevilla', href: '/bestemmingen/spanje' },                            // mrt 2026
+  { name: 'Ruhrgebied, Duitsland', image: '/media/ruhrgebied-zollverein-essen.webp', slug: 'ruhrgebied', href: '/bestemmingen/duitsland' },          // dec 2025, Zeche Zollverein
+  { name: 'Noorwegen', image: '/media/over-zwembad-lezen.webp', slug: 'noorwegen', href: '/blog?werelddeel=europe' },                                // jul 2025
   { name: 'Indonesië', image: '/media/DJI_20240517152816_0082_D-scaled.webp', slug: 'indonesie', count: '10 artikelen' }, // mei 2024
   { name: 'Japan', image: '/media/Shirakawago-3.webp', slug: 'japan', count: '5 artikelen' },                       // mrt 2024
   { name: 'Maleisië', image: '/media/Malaysia-1-7-1-scaled.webp', slug: 'maleisie', count: '8 artikelen' },         // aug 2023

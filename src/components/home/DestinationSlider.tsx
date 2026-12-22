@@ -8,6 +8,11 @@ export type SliderDestination = {
   name: string
   image: string
   slug: string
+  /**
+   * Waar de kaart heen gaat als er (nog) geen eigen bestemmingspagina is,
+   * bijvoorbeeld het land eromheen. Standaard /bestemmingen/<slug>.
+   */
+  href?: string
   /** Bijvoorbeeld "3 artikelen". Leeg laten als er nog niets over staat. */
   count?: string
 }
@@ -84,7 +89,7 @@ export function DestinationSlider({ destinations }: { destinations: SliderDestin
         {destinations.map((dest) => (
           <PhotoCard
             key={dest.slug}
-            href={`/bestemmingen/${dest.slug}`}
+            href={dest.href ?? `/bestemmingen/${dest.slug}`}
             image={dest.image}
             alt={dest.name}
             title={dest.name}

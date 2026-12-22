@@ -3,6 +3,11 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { publishedPostsWhere } from '@/lib/queries'
 
+// Bij elke aanvraag opnieuw opbouwen. Anders maakt Next de sitemap tijdens de
+// build, als de database nog niet bereikbaar is, en staan er live alleen de
+// vaste pagina's in (zo stond hij tot december 2026: 10 adressen).
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://meetthelocals.nl'
   const now = new Date().toISOString()

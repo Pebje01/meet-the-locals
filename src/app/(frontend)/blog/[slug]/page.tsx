@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </div>
                   </div>
                   <p className="mb-5 text-[14px] leading-relaxed text-cream/80">
-                    Fotograaf, marketeer en vormgever. Legt de wereld vast zoals zij hem ziet. Wil in een wereld vol AI juist de echtheid laten zien.
+                    Fotograaf, marketeer en vormgever. Houdt van nieuwe bestemmingen ontdekken, lekker eten en het lokale leven vastleggen (het liefst op verre plekken). Lievelingswerelddeel: Azië. Wil in een wereld vol AI juist de echtheid laten zien.
                   </p>
                   <TextLink href="/over" tone="light">
                     Lees mijn verhaal

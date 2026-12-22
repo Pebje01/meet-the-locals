@@ -25,15 +25,21 @@ function absoluteUrl(path: string): string {
   return path.startsWith('http') ? path : `${SITE_URL}${path}`
 }
 
+/** Bij een databasefout een 404 in plaats van een 500, net als op de overzichtspagina. */
 async function getNewsItem(slug: string): Promise<News | null> {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'news',
-    where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] },
-    depth: 1,
-    limit: 1,
-  })
-  return docs[0] ?? null
+  try {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection: 'news',
+      where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] },
+      depth: 1,
+      limit: 1,
+    })
+    return docs[0] ?? null
+  } catch (error) {
+    console.error('Reisnieuwsbericht kon niet geladen worden:', error)
+    return null
+  }
 }
 
 /* ─── Metadata ───────────────────────────────────────────── */

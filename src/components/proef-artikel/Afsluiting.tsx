@@ -23,7 +23,7 @@ export function Afsluiting({ data }: { data: ArtikelData }) {
             <div className="relative">
               <h2 className="t-h3 mb-3 text-cream">Geschreven door Daley</h2>
               <p className="text-[17px] leading-relaxed text-cream/75">
-                Fotograaf, marketeer en vormgever. Ik leg de wereld vast zoals ik hem zie, en wil in een wereld vol AI juist laten zien wat echt is.
+                Fotograaf, marketeer en vormgever. Ik hou van nieuwe bestemmingen ontdekken, lekker eten en het lokale leven vastleggen (het liefst op verre plekken). Mijn lievelingswerelddeel: Azië. In een wereld vol AI wil ik juist laten zien wat echt is.
               </p>
             </div>
             <div className="relative flex flex-col gap-3">
