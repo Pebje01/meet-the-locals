@@ -3,6 +3,7 @@ import * as migration_backfill_blog_taxonomy from './backfill-blog-taxonomy';
 import * as migration_seed_photo_spots from './seed-photo-spots';
 import * as migration_seed_stories from './seed-stories';
 import * as migration_20261006_130000_scheduled_status from './20261006_130000_scheduled_status';
+import * as migration_20261207_120000_news from './20261207_120000_news';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261006_130000_scheduled_status.up,
     down: migration_20261006_130000_scheduled_status.down,
     name: '20261006_130000_scheduled_status',
+  },
+  {
+    up: migration_20261207_120000_news.up,
+    down: migration_20261207_120000_news.down,
+    name: '20261207_120000_news',
   },
 ];

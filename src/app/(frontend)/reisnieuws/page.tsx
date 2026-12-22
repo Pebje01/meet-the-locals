@@ -10,17 +10,28 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { formatDate } from '@/lib/format'
 import { imageUrl } from '@/lib/media'
+import { NEWS_CATEGORY_OPTIONS, labelFor } from '@/lib/taxonomy'
 
+/**
+ * Lukt het ophalen niet, bijvoorbeeld omdat de nieuwstabel op een database nog
+ * ontbreekt, dan toont de pagina de lege staat in plaats van een 500. De rest
+ * van de pagina (radar, nieuwsbrief) werkt dan gewoon.
+ */
 async function getRecentNews() {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'news',
-    where: { status: { equals: 'published' } },
-    sort: '-publishedDate',
-    limit: 3,
-    depth: 1,
-  })
-  return docs
+  try {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection: 'news',
+      where: { status: { equals: 'published' } },
+      sort: '-publishedDate',
+      limit: 3,
+      depth: 1,
+    })
+    return docs
+  } catch (error) {
+    console.error('Reisnieuws kon niet geladen worden:', error)
+    return []
+  }
 }
 
 const BLIPS = [
@@ -176,13 +187,13 @@ export default async function ReisnieuwsPage() {
                       </div>
                     )}
                     <div className="p-6">
-                      <div className="flex items-center gap-3 mb-3">
+                      <div className="mb-3 flex items-center gap-3 text-[14px]">
                         {item.category && (
-                          <span className="t-meta font-semibold text-accent">
-                            {item.category}
+                          <span className="font-medium text-accent">
+                            {labelFor(NEWS_CATEGORY_OPTIONS, item.category)}
                           </span>
                         )}
-                        <span className="t-meta text-text-muted/70">{date}</span>
+                        <span className="text-text-muted/70">{date}</span>
                       </div>
                       <h3 className="t-card mb-2 text-forest transition-colors group-hover:text-accent">
                         {item.title}

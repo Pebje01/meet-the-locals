@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { NEWS_CATEGORY_OPTIONS } from '../lib/taxonomy'
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -68,13 +69,7 @@ export const News: CollectionConfig = {
     {
       name: 'category',
       type: 'select',
-      options: [
-        { label: 'Bestemming', value: 'bestemming' },
-        { label: 'Reistip', value: 'reistip' },
-        { label: 'Branchenieuws', value: 'branchenieuws' },
-        { label: 'Fotografie', value: 'fotografie' },
-        { label: 'Overig', value: 'overig' },
-      ],
+      options: NEWS_CATEGORY_OPTIONS,
       defaultValue: 'overig',
       admin: {
         position: 'sidebar',
